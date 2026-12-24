@@ -1,0 +1,9 @@
+[tool.ruff]
+target-version = "py312"
+extend-exclude = ["migrations/versions/2a5e7a14798f_create_optimization_results_table.py"]
+
+[tool.ruff.format]
+exclude = ["tests/test_optimizer.py", "tests/test_api.py", "tests/test_routes.py"]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F"]

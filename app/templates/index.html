@@ -53,6 +53,9 @@
             {% endif %}
 
             <form method="POST">
+                {% if config.WTF_CSRF_ENABLED %}
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                {% endif %}
 
                 <div class="input-box">
                     <label>Stock Length</label>
@@ -72,7 +75,7 @@
                         {% set quantities = request.form.getlist('quantity') %}
                         {% set row_count = [cut_lengths|length, quantities|length, 1]|max %}
 
-                        {% for i in range(row_count) %}
+                        {% for i in range([row_count, 1000]|min) %}
                     <div class="cut-row">
 
                         <div class="input-box">

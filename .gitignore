@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 .env
 .pytest_cache/
+.env.*
+!.env.example
+.coverage*
+coverage.xml
+htmlcov/
+.ruff_cache/
